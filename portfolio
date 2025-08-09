@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ashish  Portfolio </title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap');
+
+  :root {
+    --color-bg: #ffffff;
+    --color-text-primary: #111827;
+    --color-text-secondary: #6b7280;
+    --color-accent: #2563eb;
+    --color-accent-hover: #1e4bb8;
+    --color-border: #d1d5db;
+    --color-shadow: rgba(0,0,0,0.06);
+    --radius: 12px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Dark theme variables */
+  .dark-theme {
+    --color-bg: #111827;
+    --color-text-primary: #f9fafb;
+    --color-text-secondary: #9ca3af;
+    --color-accent: #3b82f6;
+    --color-accent-hover: #2563eb;
+    --color-border: #374151;
+    --color-shadow: rgba(0,0,0,0.8);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Sticky Top Nav */
+  nav {
+    position: sticky;
+    top: 0;
+    background-color: var(--color-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 2rem;
+    box-shadow: 0 2px 8px var(--color-shadow);
+    z-index: 1000;
+  }
+  nav .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-text-primary);
+    user-select: none;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul li a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color var(--transition);
+  }
+  nav ul li a:hover,
+  nav ul li a:focus {
+    color: var(--color-accent);
+    outline: none;
+  }
+  nav button.cta {
+    background-color: var(--color-accent);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    padding: 0.5rem 1.2rem;
+    font-size: 1rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color var(--transition), transform 0.25s ease;
+  }
+  nav button.cta:hover,
+  nav button.cta:focus {
+    background-color: var(--color-accent-hover);
+    outline: none;
+    transform: scale(1.05);
+  }
+  /* Theme toggle */
+  .theme-toggle {
+    cursor: pointer;
+    background: none;
+    border: 2px solid var(--color-text-secondary);
+    border-radius: var(--radius);
+    width: 3rem;
+    height: 1.5rem;
+    position: relative;
+    transition: border-color var(--transition);
+  }
+  .theme-toggle:focus {
+    outline-offset: 3px;
+    outline-color: var(--color-accent);
+  }
+  .theme-toggle .toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 1.2rem;
+    height: 1.2rem;
+    background-color: var(--color-text-secondary);
+    border-radius: 50%;
+    transition: left var(--transition), background-color var(--transition);
+  }
+  .dark-theme .theme-toggle {
+    border-color: var(--color-text-primary);
+  }
+  .dark-theme .theme-toggle .toggle-thumb {
+    left: calc(100% - 1.2rem - 2px);
+    background-color: var(--color-text-primary);
+  }
+
+
+  main {
+    flex-grow: 1;
+    max-width: 1200px;
+    margin: 3rem auto 4rem;
+    padding: 0 1.5rem;
+  }
+
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+  .hero-text {
+    flex: 1 1 320px;
+    max-width: 600px;
+  }
+  .hero-text h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero-text p {
+    font-size: 1.25rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.75rem;
+  }
+  .hero-text button {
+    background-color: var(--color-text-primary);
+    color: var(--color-bg);
+    font-weight: 700;
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color var(--transition), transform 0.3s ease;
+  }
+  .hero-text button:hover,
+  .hero-text button:focus {
+    background-color: var(--color-accent);
+    outline: none;
+    transform: scale(1.05);
+  }
+
+  .hero-illustration {
+    flex: 1 1 300px;
+    max-width: 400px;
+    color: var(--color-accent);
+  }
+
+  /* Form container card */
+  .form-card {
+    max-width: 600px;
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    margin: 0 auto;
+    padding: 2.5rem 3rem;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px var(--color-shadow);
+    transition: box-shadow 0.3s ease;
+  }
+  .form-card:hover {
+    box-shadow: 0 20px 40px var(--color-shadow);
+  }
+  .form-card h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+  .form-card p {
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media(min-width: 600px) {
+    form {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    form .full-width {
+      grid-column: 1 / -1;
+    }
+  }
+
+  label {
+    display: block;
+    position: relative;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--color-text-primary);
+    font-size: 1.05rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    box-shadow: none;
+    resize: vertical;
+    line-height: 1.4;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="tel"]:focus,
+  input[type="password"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 8px var(--color-accent);
+    outline: none;
+    background-color: var(--color-bg);
+  }
+
+  textarea {
+    min-height: 6rem;
+  }
+
+  /* Floating label effect */
+  .form-group {
+    position: relative;
+  }
+  input:focus + label,
+  input:not(:placeholder-shown) + label,
+  textarea:focus + label,
+  textarea:not(:placeholder-shown) + label,
+  select:focus + label,
+  select:not([value=""]) + label {
+    top: -1.2rem;
+    left: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--color-accent);
+    background-color: var(--color-bg);
+    padding: 0 0.25rem;
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+  input,
+  textarea,
+  select {
+    position: relative;
+    padding-top: 1.3rem;
+  }
+  label {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    cursor: text;
+    user-select: none;
+  }
+
+  /* Button */
+  button[type="submit"] {
+    grid-column: 1 / -1;
+    background-color: var(--color-accent);
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.25rem;
+    padding: 1rem 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color var(--transition), transform 0.25s ease;
+  }
+  button[type="submit"]:hover,
+  button[type="submit"]:focus {
+    background-color: var(--color-accent-hover);
+    outline: none;
+    transform: scale(1.05);
+  }
+
+  /* Error messages */
+  .error-message {
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    min-height: 1.2rem;
+    font-weight: 600;
+  }
+
+  /* Responsive hero layout */
+  @media(max-width: 900px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+    }
+    .hero-illustration {
+      max-width: 250px;
+      margin: 1rem auto 0;
+    }
+  }
+
+</style>
+</head>
+<body>
+  
+<nav aria-label="Primary navigation">
+  <div class="logo" tabindex="0">WELCOME TO ASHISH'S PORTFOLIO</div>
+  <ul role="menubar">
+    <li role="none"><a href="#" role="menuitem" tabindex="0">Skills</a></li>
+    <li role="none"><a href="#" role="menuitem" tabindex="-1">Certificates</a></li>
+    <li role="none"><a href="#" role="menuitem" tabindex="-1">Experince</a></li>
+  </ul>
+  <button class="cta" aria-haspopup="true" aria-controls="registrationForm" aria-label="Get started now" id="btn-get-started">Get Started</button>
+  <button class="theme-toggle" aria-label="Toggle dark theme" id="btn-theme-toggle">
+    <span class="toggle-thumb"></span>
+  </button>
+</nav>
+
+
+  <img src="port.jpg"
+     width="200"
+     height="200"
+     style="display: block;
+            margin: 30px auto;
+            border-radius: 50%;
+            border: 10px solid #3498db;
+            object-fit: cover;
+            transition: transform 0.2s ease-in-out;"
+     onmouseover="this.style.transform='rotate(3deg) scale(1.05)';"
+     onmouseout="this.style.transform='rotate(3deg) scale(1)';">
+
+
+<main>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-text">
+      <h1 id="hero-heading">Er Ashish Patel</h1>
+      <p>I am a student of Diploma Information Tech Branch From govt polytechnice Jharsuguda </p>
+      <button id="scrollToFormBtn">Contact me </button>
+    </div>
+    <div class="hero-illustration" aria-hidden="true">
+      <svg width="100%" height="100%" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <rect x="5" y="5" width="50" height="50" stroke="currentColor" stroke-width="2" rx="10"/>
+        <rect x="70" y="20" width="100" height="30" stroke="currentColor" stroke-width="2" rx="8"/>
+        <circle cx="150" cy="115" r="25" stroke="currentColor" stroke-width="2"/>
+        <line x1="150" y1="90" x2="150" y2="140" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="125" y1="115" x2="175" y2="115" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="form-card" aria-labelledby="form-title">
+    <h2 id="form-title">Networking Engineer </h2>
+    <p>Fill in the details below to create your company profile.</p>
+
+
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSerF9R1M_-MbM_2tusTPMmcuIeTxjDfs2FkA6eAwLCYODvK9g/viewform?embedded=true" width="640" height="1391" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+  </section>
+</main>
+<script>
+  // Smooth scroll to form on hero button click
+  document.getElementById('scrollToFormBtn').addEventListener('click', () => {
+    document.getElementById('registrationForm').scrollIntoView({behavior: 'smooth', block: 'center'});
+    document.getElementById('companyName').focus();
+  });
+
+  // Theme toggle functionality
+  const themeToggleBtn = document.getElementById('btn-theme-toggle');
+  themeToggleBtn.addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark-theme');
+  });
+
+  // Focus management for nav menu items (basic keyboard focus)
+  const navLinks = document.querySelectorAll('nav ul li a');
+  navLinks.forEach((link, index) => {
+    link.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight') {
+        e.preventDefault();
+        navLinks[(index + 1) % navLinks.length].focus();
+      }
+      if(e.key === 'ArrowLeft') {
+        e.preventDefault();
+        navLinks[(index - 1 + navLinks.length) % navLinks.length].focus();
+      }
+    });
+  });
+
+  // Form validation script
+  const form = document.getElementById('registrationForm');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // Clear previous errors
+    Array.from(form.elements).forEach(el => {
+      const errorElem = document.getElementById(el.id + 'Error');
+      if(errorElem) errorElem.textContent = '';
+    });
+
+    let isValid = true;
+
+    // Company Name validation
+    const companyName = form.companyName;
+    if (!companyName.value.trim()) {
+      setError(companyName, 'Company name is required.');
+      isValid = false;
+    }
+
+    // Email validation
+    const email = form.emailAddress;
+    if (!email.value.trim()) {
+      setError(email, 'Email address is required.');
+      isValid = false;
+    } else if (!email.validity.valid) {
+      setError(email, 'Please enter a valid email address.');
+      isValid = false;
+    }
+
+    // Phone validation
+    const phone = form.phoneNumber;
+    const phonePattern = /^\+?[0-9\s\-]{7,15}$/;
+    if (!phone.value.trim()) {
+      setError(phone, 'Phone number is required.');
+      isValid = false;
+    } else if (!phonePattern.test(phone.value.trim())) {
+      setError(phone, 'Please enter a valid phone number.');
+      isValid = false;
+    }
+
+    // Industry validation
+    const industry = form.industry;
+    if (!industry.value) {
+      setError(industry, 'Please select an industry.');
+      isValid = false;
+    }
+
+    // Employees validation
+    const employees = form.employees;
+    if (!employees.value) {
+      setError(employees, 'Please select number of employees.');
+      isValid = false;
+    }
+
+    // Address validation
+    const address = form.address;
+    if (!address.value.trim()) {
+      setError(address, 'Address is required.');
+      isValid = false;
+    }
+
+    // Password validation
+    const password = form.password;
+    if (!password.value) {
+      setError(password, 'Password is required.');
+      isValid = false;
+    } else if (password.value.length < 8) {
+      setError(password, 'Password must be at least 8 characters.');
+      isValid = false;
+    }
+
+    // Confirm password validation
+    const confirmPassword = form.confirmPassword;
+    if (!confirmPassword.value) {
+      setError(confirmPassword, 'Please confirm your password.');
+      isValid = false;
+    } else if (password.value !== confirmPassword.value) {
+      setError(confirmPassword, "Passwords don't match.");
+      isValid = false;
+    }
+
+    if (isValid) {
+      alert('Company registered successfully!');
+      form.reset();
+      companyName.focus();
+    }
+  });
+
+  function setError(inputElem, message) {
+    const errorElem = document.getElementById(inputElem.id + 'Error');
+    if (errorElem) {
+      errorElem.textContent = message;
+      inputElem.focus();
+    }
+  }
+</script>
+</body>
+</html>
